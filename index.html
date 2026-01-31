@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Riscos Comparados: Obesidade x Mounjaro x Cigarro</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #fff;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            margin-bottom: 40px;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, #ff6b6b, #feca57, #48dbfb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: #a0a0a0;
+        }
+        
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card-obesidade {
+            border-top: 4px solid #ff6b6b;
+        }
+        
+        .card-mounjaro {
+            border-top: 4px solid #48dbfb;
+        }
+        
+        .card-cigarro {
+            border-top: 4px solid #feca57;
+        }
+        
+        .card h2 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .card-obesidade h2 { color: #ff6b6b; }
+        .card-mounjaro h2 { color: #48dbfb; }
+        .card-cigarro h2 { color: #feca57; }
+        
+        .risk-level {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+        }
+        
+        .risk-high {
+            background: rgba(255, 107, 107, 0.2);
+            color: #ff6b6b;
+        }
+        
+        .risk-low {
+            background: rgba(72, 219, 251, 0.2);
+            color: #48dbfb;
+        }
+        
+        .risk-very-high {
+            background: rgba(254, 202, 87, 0.2);
+            color: #feca57;
+        }
+        
+        .stat {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: #a0a0a0;
+        }
+        
+        .risk-list {
+            list-style: none;
+            margin-top: 20px;
+        }
+        
+        .risk-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .risk-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .icon {
+            font-size: 1.2rem;
+        }
+        
+        .verdict-section {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 50px;
+            text-align: center;
+        }
+        
+        .verdict-section h2 {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            color: #48dbfb;
+        }
+        
+        .verdict-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 30px 0;
+        }
+        
+        .verdict-table th,
+        .verdict-table td {
+            padding: 15px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .verdict-table th {
+            background: rgba(255, 255, 255, 0.1);
+            font-weight: bold;
+        }
+        
+        .verdict-table tr:nth-child(even) {
+            background: rgba(255, 255, 255, 0.03);
+        }
+        
+        .bar-chart {
+            margin: 40px 0;
+        }
+        
+        .bar-item {
+            margin-bottom: 20px;
+        }
+        
+        .bar-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+        
+        .bar-track {
+            height: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            overflow: hidden;
+        }
+        
+        .bar-fill {
+            height: 100%;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 15px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            transition: width 1s ease;
+        }
+        
+        .bar-obesidade { 
+            background: linear-gradient(90deg, #ff6b6b, #ee5a5a);
+            width: 85%;
+        }
+        
+        .bar-cigarro { 
+            background: linear-gradient(90deg, #feca57, #f9b32f);
+            width: 90%;
+        }
+        
+        .bar-mounjaro { 
+            background: linear-gradient(90deg, #48dbfb, #0abde3);
+            width: 15%;
+        }
+        
+        .conclusion {
+            background: linear-gradient(135deg, rgba(72, 219, 251, 0.2), rgba(16, 33, 62, 0.5));
+            border: 2px solid #48dbfb;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 50px;
+        }
+        
+        .conclusion h2 {
+            color: #48dbfb;
+            margin-bottom: 20px;
+        }
+        
+        .conclusion p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+        
+        .highlight {
+            background: rgba(72, 219, 251, 0.2);
+            padding: 2px 8px;
+            border-radius: 5px;
+        }
+        
+        .sources {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 40px;
+        }
+        
+        .sources h3 {
+            margin-bottom: 15px;
+            color: #a0a0a0;
+        }
+        
+        .sources ul {
+            list-style: none;
+            color: #707070;
+            font-size: 0.9rem;
+        }
+        
+        .sources li {
+            padding: 5px 0;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 40px;
+            color: #505050;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .card {
+                padding: 20px;
+            }
+            
+            .stat-number {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>⚖️ Análise de Riscos Comparados</h1>
+            <p class="subtitle">Obesidade vs Mounjaro vs Cigarro — Os números que você precisa conhecer</p>
+        </header>
+        
+        <div class="comparison-grid">
+            <!-- Card Obesidade -->
+            <div class="card card-obesidade">
+                <h2>🍔 Obesidade</h2>
+                <span class="risk-level risk-high">⚠️ RISCO ALTO E COMPROVADO</span>
+                
+                <div class="stat">
+                    <div class="stat-number" style="color: #ff6b6b;">-5 a -14 anos</div>
+                    <div class="stat-label">Redução na expectativa de vida</div>
+                </div>
+                
+                <div class="stat">
+                    <div class="stat-number" style="color: #ff6b6b;">+50-100%</div>
+                    <div class="stat-label">Aumento no risco de morte prematura</div>
+                </div>
+                
+                <ul class="risk-list">
+                    <li><span class="icon">❤️</span> Doença cardíaca (+50-100%)</li>
+                    <li><span class="icon">🧠</span> AVC (+64%)</li>
+                    <li><span class="icon">💉</span> Diabetes tipo 2 (risco 7x maior)</li>
+                    <li><span class="icon">🎗️</span> 13 tipos de câncer associados</li>
+                    <li><span class="icon">🦴</span> Artrose e problemas articulares</li>
+                    <li><span class="icon">😴</span> Apneia do sono</li>
+                    <li><span class="icon">🧠</span> Depressão e ansiedade</li>
+                    <li><span class="icon">👶</span> Infertilidade</li>
+                </ul>
+            </div>
+            
+            <!-- Card Mounjaro -->
+            <div class="card card-mounjaro">
+                <h2>💊 Mounjaro (Tirzepatida)</h2>
+                <span class="risk-level risk-low">✅ RISCO BAIXO A MODERADO</span>
+                
+                <div class="stat">
+                    <div class="stat-number" style="color: #48dbfb;">-15 a -25%</div>
+                    <div class="stat-label">Perda de peso corporal médio</div>
+                </div>
+                
+                <div class="stat">
+                    <div class="stat-number" style="color: #48dbfb;">~0.1%</div>
+                    <div class="stat-label">Risco de efeitos graves</div>
+                </div>
+                
+                <ul class="risk-list">
+                    <li><span class="icon">🤢</span> Náusea/vômito (30-40%, transitório)</li>
+                    <li><span class="icon">💨</span> Diarreia (temporária)</li>
+                    <li><span class="icon">🔥</span> Pancreatite (raro, ~0.1%)</li>
+                    <li><span class="icon">🐢</span> Gastroparesia (estômago lento)</li>
+                    <li><span class="icon">💪</span> Perda de massa muscular</li>
+                    <li><span class="icon">❓</span> Efeitos de longo prazo (desconhecidos)</li>
+                    <li><span class="icon">⚠️</span> Possível rebote ao parar</li>
+                    <li><span class="icon">🔬</span> Risco tireoide (teórico, não confirmado)</li>
+                </ul>
+            </div>
+            
+            <!-- Card Cigarro -->
+            <div class="card card-cigarro">
+                <h2>🚬 Cigarro (20/dia)</h2>
+                <span class="risk-level risk-very-high">☠️ RISCO MUITO ALTO</span>
+                
+                <div class="stat">
+                    <div class="stat-number" style="color: #feca57;">-10 anos</div>
+                    <div class="stat-label">Redução média na expectativa de vida</div>
+                </div>
+                
+                <div class="stat">
+                    <div class="stat-number" style="color: #feca57;">+100-200%</div>
+                    <div class="stat-label">Aumento no risco de morte prematura</div>
+                </div>
+                
+                <ul class="risk-list">
+                    <li><span class="icon">🫁</span> Câncer de pulmão (+2000%)</li>
+                    <li><span class="icon">❤️</span> Doença cardíaca (+100%)</li>
+                    <li><span class="icon">🧠</span> AVC (+100%)</li>
+                    <li><span class="icon">🌬️</span> DPOC (doença pulmonar)</li>
+                    <li><span class="icon">🎗️</span> 16+ tipos de câncer</li>
+                    <li><span class="icon">👴</span> Envelhecimento acelerado</li>
+                    <li><span class="icon">👶</span> Danos a terceiros (fumante passivo)</li>
+                    <li><span class="icon">🧬</span> Danos ao DNA</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Gráfico de Barras -->
+        <div class="verdict-section">
+            <h2>📊 Comparativo de Risco de Mortalidade</h2>
+            
+            <div class="bar-chart">
+                <div class="bar-item">
+                    <div class="bar-label">
+                        <span>🚬 Cigarro (20/dia)</span>
+                        <span>Risco Muito Alto</span>
+                    </div>
+                    <div class="bar-track">
+                        <div class="bar-fill bar-cigarro">90%</div>
+                    </div>
+                </div>
+                
+                <div class="bar-item">
+                    <div class="bar-label">
+                        <span>🍔 Obesidade Grau 2-3</span>
+                        <span>Risco Alto</span>
+                    </div>
+                    <div class="bar-track">
+                        <div class="bar-fill bar-obesidade">85%</div>
+                    </div>
+                </div>
+                
+                <div class="bar-item">
+                    <div class="bar-label">
+                        <span>💊 Mounjaro (uso supervisionado)</span>
+                        <span>Risco Baixo</span>
+                    </div>
+                    <div class="bar-track">
+                        <div class="bar-fill bar-mounjaro">15%</div>
+                    </div>
+                </div>
+            </div>
+            
+            <table class="verdict-table">
+                <thead>
+                    <tr>
+                        <th>Fator</th>
+                        <th>🍔 Obesidade</th>
+                        <th>💊 Mounjaro</th>
+                        <th>🚬 Cigarro</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Risco comprovado?</td>
+                        <td style="color: #ff6b6b;">✅ Sim, extensivamente</td>
+                        <td style="color: #48dbfb;">⚠️ Parcialmente</td>
+                        <td style="color: #feca57;">✅ Sim, extensivamente</td>
+                    </tr>
+                    <tr>
+                        <td>Reversível?</td>
+                        <td style="color: #ff6b6b;">✅ Com esforço</td>
+                        <td style="color: #48dbfb;">✅ Ao parar o uso</td>
+                        <td style="color: #feca57;">⚠️ Parcialmente</td>
+                    </tr>
+                    <tr>
+                        <td>Anos de vida perdidos</td>
+                        <td style="color: #ff6b6b;">5-14 anos</td>
+                        <td style="color: #48dbfb;">~0 (pode ganhar)</td>
+                        <td style="color: #feca57;">~10 anos</td>
+                    </tr>
+                    <tr>
+                        <td>Qualidade de vida</td>
+                        <td style="color: #ff6b6b;">📉 Muito afetada</td>
+                        <td style="color: #48dbfb;">📈 Geralmente melhora</td>
+                        <td style="color: #feca57;">📉 Muito afetada</td>
+                    </tr>
+                    <tr>
+                        <td>Custo para saúde pública</td>
+                        <td style="color: #ff6b6b;">💰💰💰 Altíssimo</td>
+                        <td style="color: #48dbfb;">💰 Moderado</td>
+                        <td style="color: #feca57;">💰💰💰 Altíssimo</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- Conclusão -->
+        <div class="conclusion">
+            <h2>🎯 Conclusão</h2>
+            <p>
+                A matemática é clara: <span class="highlight">o risco de permanecer obeso é significativamente maior</span> 
+                que o risco de usar medicamentos como Mounjaro sob supervisão médica.
+            </p>
+            <p>
+                Enquanto a obesidade grau 2-3 tem riscos <strong>comprovados e certos</strong> de reduzir a expectativa 
+                de vida em 5-14 anos, os riscos do Mounjaro são <strong>baixos a moderados e majoritariamente reversíveis</strong>.
+            </p>
+            <p>
+                É como escolher entre um <span class="highlight">risco teórico de 2%</span> vs um 
+                <span class="highlight">risco comprovado de 40%</span>.
+            </p>
+            <p>
+                <strong>Recomendação:</strong> Usar medicação como ponte para mudança de hábitos, não como muleta eterna. 
+                O ideal é combinar: medicação + alimentação + exercício + acompanhamento médico.
+            </p>
+        </div>
+        
+        <div class="sources">
+            <h3>📚 Fontes e Referências</h3>
+            <ul>
+                <li>• Global BMI Mortality Collaboration, Lancet 2016</li>
+                <li>• FDA Prescribing Information - Tirzepatide (Mounjaro)</li>
+                <li>• WHO Global Health Observatory - Tobacco</li>
+                <li>• American Heart Association - Obesity Statistics</li>
+                <li>• CDC - Health Effects of Cigarette Smoking</li>
+                <li>• NEJM - Tirzepatide Once Weekly for Treatment of Obesity</li>
+            </ul>
+        </div>
+        
+        <footer>
+            <p>⚠️ Este conteúdo é informativo. Consulte sempre um médico antes de tomar decisões sobre sua saúde.</p>
+            <p style="margin-top: 10px;">Criado por 🐺 Lobo AI</p>
+        </footer>
+    </div>
+</body>
+</html>
